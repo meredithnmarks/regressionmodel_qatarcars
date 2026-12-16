@@ -17,13 +17,13 @@ Each effect below holds the other variables constant (log-price model, all p < .
 
 U.S.-origin cars did not differ significantly from Asian-origin cars (p = 0.25).
 
-## Approach
+## Method
 
 1. **Exploration (`01_exploratory_analysis.R`):** summaries and ggplot2 visualizations of price against each candidate predictor. Four cars priced above 5 million were removed as extreme outliers, and countries were grouped into regions (Asia, Europe, USA).
 2. **Model selection (`02_model_selection.R`):**
    - Checked collinearity with VIFs and a correlation matrix.
    - Compared nested models by adjusted R², then checked them with backward and forward stepwise selection (`olsrr`).
-   - Residual diagnostics (`gglm`) showed fanning and heavy tails, so price was log-transformed. Adjusted R² rose from about 0.74 to 0.89.
+   - Plots (`gglm`) showed fanning and heavy tails, so price was log-transformed. Adjusted R² rose from about 0.74 to 0.89.
    - Re-ran stepwise selection on the log scale to choose the final model.
    - Checked leverage and influence. No high-influence points were found, so the remaining outliers were kept.
 3. **Prediction:** 95% confidence and prediction intervals for a new car (European, 400 hp, 1,700 kg, 4.3 s).
@@ -33,7 +33,3 @@ U.S.-origin cars did not differ significantly from Asian-origin cars (p = 0.25).
 Open the project folder in R and run the scripts in order. The data (`qatarcars.csv`) is included.
 
 Packages: `dplyr`, `ggplot2`, `Hmisc`, `car`, `olsrr`, `gglm`, `broom`
-
-## Author
-
-Meredith Marks, Elon University
